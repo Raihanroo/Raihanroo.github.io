@@ -1,9 +1,10 @@
 /* =========================================================
    Raihan Islam — Portfolio: data + interactions
+   Source: Curriculum Vitae + DevOps STAR Resume
    ========================================================= */
 'use strict';
 
-/* ---------------- data ---------------- */
+/* ---------------- profile ---------------- */
 
 const PROFILE = {
   name: 'Raihan Islam',
@@ -19,6 +20,8 @@ const PROFILE = {
   openTo: 'Open to relocate to Riyadh, Saudi Arabia'
 };
 
+/* ---------------- roles ---------------- */
+
 const ROLES = [
   {
     href: '#work',
@@ -26,10 +29,10 @@ const ROLES = [
     also: 'AWS · Docker · CI/CD · Infrastructure as Code',
     pitch: 'I automate the path from commit to production and keep the infrastructure secure by default.',
     ev: [
-      'Infrastructure as Code with AWS CloudFormation, provisioned automatically on every push to main',
-      'Keyless GitHub-to-AWS deployments using OIDC federation and a least-privilege IAM role',
-      'Gated CI/CD pipelines in GitHub Actions with linting, unit tests and Trivy vulnerability scans',
-      'Linux hardening: key-only SSH, custom port, disabled root login, automated health checks and log rotation'
+      'Infrastructure as Code with AWS CloudFormation and Terraform — a VPC, subnet, security group and EC2 instance provisioned from a template on every push to main',
+      'Keyless GitHub-to-AWS deployments using OIDC federation with a least-privilege IAM role, removing static credential exposure entirely',
+      'Gated CI/CD pipelines in GitHub Actions running linting, unit tests and Trivy vulnerability scans before anything is published',
+      'Linux hardening: key-only SSH, custom port, disabled root and password authentication, automated health checks and log rotation'
     ],
     l: 'See the pipelines'
   },
@@ -37,45 +40,71 @@ const ROLES = [
     href: '#work',
     t: 'Backend & Data Engineer',
     also: 'Python · Django · PostgreSQL · SQL Server',
-    pitch: 'I build REST APIs and data models, then keep them running when production breaks.',
+    pitch: 'I build REST APIs and data models — then keep them running when production breaks.',
     ev: [
-      'Python and Django REST Framework APIs with normalised schemas and tuned SQL queries',
-      'PostgreSQL index tuning and SQL Server administration (MSSQL-DMA, BUET BK-IAC)',
-      'Resolved a live production 502 outage by diagnosing a missing API key and deprecated model configuration',
-      'Automated bulk email dispatch with CC/BCC routing for a Django and Next.js CRM'
+      'Python and Django REST Framework APIs with normalised schemas and tuned SQL queries for a live CRM',
+      'PostgreSQL index tuning and SQL Server administration, certified MSSQL-DMA through BUET (BK-IAC)',
+      'Resolved a critical production 502 outage by diagnosing a missing API key and deprecated model configuration, restoring service availability',
+      'Two open-source packages published to PyPI and npm, built from production email-automation code'
     ],
     l: 'See the backend work'
   },
   {
     href: '#experience',
     t: 'Operations & Coordination Lead',
-    also: 'Field operations · Hajj & Umrah · Multilingual',
-    pitch: 'I coordinate people, medical teams and service delivery in high-pressure, live environments.',
+    also: 'Hajj & Umrah field operations · Trilingual',
+    pitch: 'I coordinate people, medical teams and service delivery in live, high-pressure environments.',
     ev: [
-      'Field operations with the Bangladesh Hajj Mission and the Saudi Red Crescent Authority',
-      'Ground support for pilgrims, special-needs care and crowd navigation during Hajj season',
-      'Operational field surveys, document verification and accurate service record keeping',
+      'Field operations with the Bangladesh Hajj Mission (Makkah Division) and the Saudi Red Crescent Authority',
+      'Ground support for pilgrims, special-needs care, emergency health assistance and crowd navigation during Hajj season',
+      'Operational field surveys, essential document verification and accurate service record keeping for official reporting',
       'Fluent in Bengali, English and Arabic across Bangladesh, Saudi Arabia and international teams'
     ],
     l: 'See the field track record'
   }
 ];
 
+/* ---------------- stats ---------------- */
+
 const STATS = [
-  { n: '10+', l: 'Cloud & DevOps projects' },
-  { n: '4', l: 'AWS services in production' },
+  { n: '25+', l: 'Projects on GitHub' },
+  { n: '2', l: 'Packages published' },
   { n: '3', l: 'Languages spoken' },
   { n: '2', l: 'Production outages resolved' }
 ];
 
 const HSTATS = [
-  { n: '10+', l: 'Projects' },
-  { n: 'AWS', l: 'Certified track' },
   { n: 'EMCS', l: 'Comilla Univ.' },
-  { n: 'Dhaka', l: 'UTC+6' }
+  { n: 'AWS', l: 'Lambda · EC2 · S3' },
+  { n: '2', l: 'Published packages' },
+  { n: '3', l: 'Languages' }
 ];
 
+/* ---------------- projects ---------------- */
+
 const PROJECTS = [
+  {
+    id: 'email-toolkit',
+    feat: 1,
+    repo: 'Email-Automation-Widget',
+    tags: ['Open Source', 'Backend', 'Python'],
+    c1: '#1a3324', c2: '#4a8a5c',
+    stack: ['Python', 'Django', 'Django REST Framework', 'React', 'TypeScript', 'PostgreSQL', 'Gemini API'],
+    title: 'Email automation toolkit — published on PyPI and npm',
+    metric: '2',
+    ml: 'published packages',
+    sum: 'A drop-in bulk and templated email automation library for Django, with a matching React component set for the composer, templates and logs. Both packages are published and installable.',
+    val: 'Code that lives inside one application rots the moment a second application needs it. Extracting the module forced the API to be genuinely generic and the docs to assume a stranger — which is exactly what happens once it is on a public registry and someone else installs it.',
+    flow: ['Production CRM need', 'Module extracted & generalised', 'django-email-toolkit on PyPI', 'react-email-toolkit on npm', 'Reused by new projects'],
+    pts: [
+      'django-email-toolkit ships CC/BCC-safe bulk sending, placeholder templates, attachments and pluggable AI content generation with Gemini built in',
+      'react-email-toolkit provides Composer, Templates and Logs React components with no Tailwind or CSS setup required',
+      'Both are published at version 0.1.0 and install directly with pip and npm',
+      'Built from an email automation module I wrote for a live Django and Next.js CRM, where it removed a manual outreach bottleneck',
+      'Generic by design — no project-specific assumptions leak into the public API',
+      'Documented for strangers, because a published package has to work for whoever installs it next'
+    ]
+  },
   {
     id: 'iac-oidc',
     feat: 1,
@@ -87,13 +116,13 @@ const PROJECTS = [
     metric: '0',
     ml: 'static AWS keys',
     sum: 'A CloudFormation template that provisions a VPC, public subnet, security group and an Nginx-configured Ubuntu 24.04 EC2 instance, triggered automatically on every push to main.',
-    val: 'Manual environment setup does not scale and cannot be audited. Declaring the whole network as a template means the environment is reproducible from a single command, and the change history lives in git. The second half of the project removed static credentials entirely — OIDC federation means there is no long-lived access key to leak or rotate.',
+    val: 'Manual environment setup does not scale and cannot be audited. Declaring the whole network as a template means the environment is reproducible from a single command and the change history lives in git. The second half removed static credentials entirely — OIDC federation means there is no long-lived access key left to leak or rotate.',
     flow: ['Push to main', 'GitHub Actions triggers', 'OIDC token issued', 'CloudFormation stack created', 'EC2 + Nginx live'],
     pts: [
       'CloudFormation template provisions VPC, public subnet, security group and an Ubuntu 24.04 EC2 instance with Nginx configured',
       'The stack is created and updated automatically by a GitHub Actions workflow on every push to main',
       'GitHub-to-AWS OIDC federation replaces long-lived access keys with a short-lived, least-privilege IAM role',
-      'Removing static credentials eliminates the largest credential-exposure risk in a CI pipeline',
+      'Removing static credentials eliminates the largest credential-exposure risk in any CI pipeline',
       'Everything is reproducible from code — no console clicking and no undocumented manual steps',
       'Infrastructure and application code are versioned, reviewed and rolled back the same way'
     ]
@@ -108,8 +137,8 @@ const PROJECTS = [
     title: 'Expense Tracker — secured CI/CD pipeline',
     metric: '3',
     ml: 'gates before deploy',
-    sum: 'An end-to-end delivery pipeline that runs automated linting, unit tests and Trivy vulnerability scans before pushing commit-tagged builds to Docker Hub and deploying to AWS EC2.',
-    val: 'Speed without safety is how outages happen. A build that fails a scan never gets published, and images are tagged with the commit SHA so exactly what ran in CI is what runs in production — no mutable "latest" tag ambiguity.',
+    sum: 'An end-to-end delivery pipeline running automated linting, unit tests and Trivy vulnerability scans before pushing commit-tagged builds to Docker Hub and deploying to AWS EC2.',
+    val: 'Speed without safety is how outages happen. A build that fails a scan never gets published, and images are tagged with the commit SHA so exactly what ran in CI is what runs in production — no mutable tag ambiguity.',
     flow: ['Commit', 'Lint + unit test', 'Trivy scan', 'Build image', 'SHA tag to Docker Hub', 'Deploy to EC2'],
     pts: [
       'Three gates run before anything ships: linting, unit tests and Trivy vulnerability scanning',
@@ -117,7 +146,7 @@ const PROJECTS = [
       'Images are tagged with the commit SHA, giving every deployed artefact a traceable identity',
       'Docker Compose defines the service topology and is deployed straight onto an AWS EC2 instance',
       'GitHub feature-branch workflow keeps the main branch releasable at all times',
-      'The whole pipeline is visible in the Actions tab — every run shows exactly which stage failed and why'
+      'Every run is visible in the Actions tab — the exact stage that failed and why is never a guess'
     ]
   },
   {
@@ -131,13 +160,13 @@ const PROJECTS = [
     metric: '5',
     ml: 'diagnostic tools',
     sum: 'A read-only Model Context Protocol server exposing five Docker Engine diagnostic tools — container status, health and logs — so an AI assistant can investigate container problems without shell access.',
-    val: 'The hard part of MCP is not the model, it is the boundary. Keeping every tool strictly read-only means the agent can diagnose a failing container without any risk of changing it, and the same safety property holds no matter how creative the model gets with tool selection.',
+    val: 'The hard part of MCP is not the model, it is the boundary. Keeping every tool strictly read-only means the agent can diagnose a failing container without any risk of changing it, and that safety property holds no matter how creative the model gets with tool selection.',
     flow: ['User question', 'MCP client', 'Read-only tool call', 'Docker Engine API', 'Structured diagnosis'],
     pts: [
       'Implemented in Python as a read-only MCP server exposing five Docker Engine diagnostic tools',
       'Tools cover container status, health state and log retrieval — inspection without mutation',
       'Validated across five simulated failure and recovery scenarios to prove the diagnosis path holds',
-      'Speeds up container troubleshooting by turning raw Docker output into structured, explained findings',
+      'Turns raw Docker output into structured, explained findings, speeding up container troubleshooting',
       'Docker Compose brings the stack up locally with the MCP server wired to the Docker socket',
       'Gemini API drives the assistant layer, with the MCP protocol keeping the tool contract provider-neutral'
     ]
@@ -165,25 +194,26 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'email-toolkit',
-    feat: 0,
-    repo: 'Email-Automation-Widget',
-    tags: ['Backend', 'Open Source'],
-    c1: '#1a3324', c2: '#4a8a5c',
-    stack: ['Python', 'Django', 'Django REST Framework', 'React', 'TypeScript', 'PostgreSQL'],
-    title: 'Email automation toolkit (open source)',
-    metric: '2',
-    ml: 'published packages',
-    sum: 'A production CRM email module extracted into two reusable open-source packages — django-email-toolkit on PyPI and react-email-toolkit — eliminating duplicated email code across projects.',
-    val: 'Code that lives inside one application rots the moment a second application needs it. Pulling the module out into published packages forced the API to be generic, and it meant every later project inherited the fixes instead of re-implementing them.',
-    flow: ['Production CRM need', 'Module extracted', 'API generalised', 'Published to PyPI + npm', 'Reused by new projects'],
+    id: 'docker-watch',
+    feat: 1,
+    repo: 'Docker_Watch',
+    tags: ['Automation', 'Python', 'CLI'],
+    c1: '#3d2a1a', c2: '#b07a3c',
+    stack: ['Python', 'Docker Engine API', 'Telegram', 'Discord', 'YAML', 'pytest', 'MIT License'],
+    title: 'Docker Watch — monitoring, alerting & auto-heal CLI',
+    metric: '10',
+    ml: 'CLI commands',
+    sum: 'A lightweight, zero-configuration CLI and background daemon that watches Docker containers, alerts when something breaks, and can heal containers automatically. No dashboard server, no database to install.',
+    val: 'Existing tools are either dashboard-heavy or purely interactive, and both need extra setup. The bet here was that a small team or a solo engineer wants to know something is broken from the terminal or a phone notification, without paying for or standing up another service. Zero configuration means it works with no config file at all.',
+    flow: ['dwatch daemon start', 'Poll Docker Engine', 'Threshold breach detected', 'Alert sent with log tail', 'Auto-heal if enabled'],
     pts: [
-      'Built an email automation module supporting bulk dispatch and CC/BCC routing for a live Django and Next.js CRM',
-      'Extracted into django-email-toolkit (published on PyPI) and react-email-toolkit (published on npm)',
-      'Eliminated cross-project code duplication — new projects consume the package instead of copying it',
-      'Removes a manual outreach bottleneck that previously needed one person to send every batch',
-      'Backend built on Django REST Framework with PostgreSQL, frontend on React with TypeScript',
-      'Publishing to public registries forced the API to be generic, documented and versioned'
+      'dwatch top renders a live, colour-coded dashboard of CPU, memory, network and container health',
+      'dwatch doctor audits for dangling images, root containers and missing healthchecks; dwatch history records crashes and resource spikes over a period',
+      'Telegram and Discord alert channels carry the container name, the reason and the last few log lines',
+      'Alerts are rate limited per container and per event kind — at most one of each kind every ten minutes by default',
+      'Auto-heal restarts crashed or unhealthy containers, with a capped attempt budget so a genuinely broken container is not restarted forever',
+      'Credentials come from environment variables and config supports ${VARIABLE} placeholders, so the config file is safe to commit',
+      'Layered architecture with ports and adapters, covered by 20 pytest modules including redaction, healing and lifecycle tests'
     ]
   },
   {
@@ -191,13 +221,13 @@ const PROJECTS = [
     feat: 0,
     repo: 'Docker_Watch',
     tags: ['Linux', 'Security', 'Ops'],
-    c1: '#3d2a1a', c2: '#b07a3c',
+    c1: '#1a3324', c2: '#4a8a5c',
     stack: ['Bash', 'Linux', 'SSH', 'cron', 'logrotate', 'stress', 'tmpfs'],
     title: 'Linux load testing & system hardening lab',
     metric: '5',
     ml: 'min health checks',
     sum: 'Bash routines that isolate a restricted service account, mount a tmpfs volume and run live-monitored CPU, memory and disk stress tests — paired with hardened SSH and automated health checks.',
-    val: 'Hardening a server is only meaningful if you can also show it survives load. Running the stress tests against the hardened configuration proves the SSH lockdown and the automated health checks work under pressure, not just on an idle machine.',
+    val: 'Hardening a server only means something if you can also show it survives load. Running the stress tests against the hardened configuration proves the SSH lockdown and the automated health checks work under pressure, not just on an idle machine.',
     flow: ['Isolate service account', 'Mount tmpfs', 'Run stress tests', 'Monitor live', 'Harden SSH', 'Automate checks'],
     pts: [
       'Scripted Bash routines isolate a restricted service account and mount a tmpfs volume for isolated testing',
@@ -222,7 +252,7 @@ const PROJECTS = [
     val: 'Budget alerts only work if they fire before the money is gone, not after. Threshold checks run on write, so the alert reflects the transaction that crossed the line rather than a nightly reconciliation that arrives too late to act on.',
     flow: ['User logs in', 'RBAC checks role', 'Expense recorded', 'Threshold evaluated', 'Budget alert fired'],
     pts: [
-      'Delivered a multi-user platform with role-based access control on every endpoint',
+      'Delivered a multi-user platform with role-based access control enforced on every endpoint',
       'Automated spending-threshold budget alerts that fire as a transaction crosses the limit',
       'More than 25 REST API endpoints built on Django REST Framework and backed by PostgreSQL',
       'Flutter frontend delivers one codebase across mobile and desktop',
@@ -251,60 +281,108 @@ const PROJECTS = [
       'Covers the observability gap between "it deployed" and "it is still running"',
       'Designed to be idempotent — running it twice produces the same result, never duplicate files'
     ]
+  },
+  {
+    id: 'incident-app',
+    feat: 0,
+    repo: 'my-incident-app-pc',
+    tags: ['Automation', 'Ops'],
+    c1: '#2b1a3d', c2: '#7b3fa0',
+    stack: ['JavaScript', 'Node.js', 'Linux', 'Incident Response'],
+    title: 'Personal incident response application',
+    metric: '24/7',
+    ml: 'on-call coverage',
+    sum: 'A purpose-built incident application that tracks outages, timelines and remediation steps for systems I run myself.',
+    val: 'When something breaks at 2am, the bottleneck is not the fix — it is reconstructing what happened. Writing my own incident tracker means the timeline, the cause and the remediation are recorded at the moment they happen, not reconstructed afterwards from memory.',
+    flow: ['Incident declared', 'Timeline captured', 'Cause identified', 'Remediation applied', 'Post-mortem recorded'],
+    pts: [
+      'Tracks incidents with a full timeline so the sequence of events survives the night',
+      'Records remediation steps as they are applied, not reconstructed later from memory',
+      'Built in JavaScript and Node.js to run cheaply alongside the services it monitors',
+      'Covers the gap between "something is down" and "here is what happened and what fixed it"',
+      'Written for the systems I operate personally, so it matches how I actually work on-call',
+      'Keeps post-mortems structured rather than living in scattered chat messages'
+    ]
+  },
+  {
+    id: 'terraform',
+    feat: 0,
+    repo: 'terra',
+    tags: ['IaC', 'AWS'],
+    c1: '#1a3324', c2: '#4a8a5c',
+    stack: ['Terraform', 'HCL', 'AWS', 'Terraform Cloud'],
+    title: 'Terraform infrastructure definitions',
+    metric: 'HCL',
+    ml: 'declarative config',
+    sum: 'Terraform configurations defining AWS infrastructure declaratively, so environments are described in code rather than assembled by hand.',
+    val: 'CloudFormation and Terraform solve the same problem with different trade-offs. Working across both means choosing the tool that fits the organisation rather than defaulting to one and treating the other as an afterthought.',
+    flow: ['Declare resources in HCL', 'terraform plan', 'Review the diff', 'terraform apply', 'State tracked'],
+    pts: [
+      'Declarative AWS infrastructure written in HCL rather than assembled through the console',
+      'Plan-and-diff workflow surfaces exactly what will change before it is applied',
+      'Keeps environment definitions reviewable and versioned like application code',
+      'State tracking makes drift between the declared and the actual environment visible',
+      'Complements the CloudFormation work — both approaches covered across real deployments',
+      'Focuses on the AWS services used in production: EC2, VPC, IAM, S3 and Lambda'
+    ]
   }
 ];
+
+/* ---------------- experience ---------------- */
 
 const JOBS = [
   {
     co: 'Innovative TechWorks Group',
     d: 'Backend & Automation Intern',
-    du: 'Internship',
+    du: 'Full-time internship',
     pl: 'Dhaka, Bangladesh',
     t: 'Backend & Automation Intern',
     b: [
-      ['Email automation at scale', 'Engineered an email automation module supporting bulk dispatch and CC/BCC routing for a live Django and Next.js CRM, removing a manual outreach bottleneck.'],
+      ['Email automation at scale', 'Engineered an email automation module supporting bulk dispatch and CC/BCC routing for a live Django and Next.js CRM, eliminating a manual outreach bottleneck.'],
       ['Production incident recovery', 'Resolved a critical production 502 outage by diagnosing a missing API key and deprecated model configuration, restoring uninterrupted service availability.'],
-      ['Data architecture', 'Architected normalised database schemas, tuned SQL queries and built Django REST Framework endpoints to improve data retrieval efficiency.'],
+      ['Data architecture', 'Architected normalised database schemas, tuned SQL queries and built Django REST Framework endpoints to improve application data retrieval efficiency.'],
       ['Release coordination', 'Coordinated feature-branch merges and staging releases with the project lead inside an agile workflow, maintaining clean version control and reliable deployments.']
     ]
   },
   {
     co: 'Innovative Skills Ltd',
     d: 'Backend AI Developer Intern',
-    du: 'Internship',
+    du: 'Full-time internship',
     pl: 'Dhaka, Bangladesh',
     t: 'Backend AI Developer Intern',
     b: [
       ['API development', 'Developed Python and Django REST APIs that exposed backend data processing to clients and internal workflows.'],
-      ['Query performance', 'Tuned PostgreSQL indexes to reduce latency on the paths that mattered most under real usage.'],
+      ['Query performance', 'Tuned PostgreSQL indexes to accelerate backend data processing and reduce latency on the paths that mattered most under real usage.'],
       ['AI integration', 'Integrated AI-driven automation workflows into backend data processing, connecting model output to the existing application flow.']
     ]
   },
   {
     co: 'Bangladesh Hajj Mission, Makkah Division',
     d: 'Executive Officer (Contractual)',
-    du: 'Hajj Season',
+    du: 'Hajj season — contract',
     pl: 'Makkah, Saudi Arabia',
     t: 'Executive Officer — Hajj Operations',
     b: [
-      ['Health assistance coordination', 'Supported Bangladeshi pilgrims during Hajj by coordinating health assistance and rapid response through call centres and medical teams.'],
-      ['Field surveys', 'Conducted field surveys and verified essential pilgrim documentation to support official reporting and service delivery.'],
-      ['Record accuracy', 'Maintained accurate service records across Hajj and Umrah operations for audit and follow-up.']
+      ['Health assistance coordination', 'Supported Bangladeshi pilgrims during the Hajj period by coordinating health assistance and rapid response through call centres and medical teams.'],
+      ['Field surveys', 'Conducted field surveys, verified essential pilgrim documentation and maintained accurate service records for Hajj and Umrah operations and official reporting.'],
+      ['Operational delivery', 'Coordinated between medical teams, call centres and field support units during the highest-pressure days of the pilgrimage calendar.']
     ]
   },
   {
     co: 'Saudi Red Crescent Authority',
     d: 'Executive Officer (Contractual)',
-    du: 'Hajj Season',
+    du: 'Hajj season — contract',
     pl: 'Saudi Arabia',
     t: 'Executive Officer — Pilgrim Health & Field Support',
     b: [
       ['Ground support', 'Assisted pilgrims on the ground with emergency health support, crowd navigation and special-needs care.'],
       ['Medical coordination', 'Coordinated directly with medical personnel during live operations where response time mattered.'],
-      ['Operational surveys', 'Participated in operational field surveys during Hajj and Umrah to improve service delivery and response efficiency.']
+      ['Operational surveys', 'Participated in operational field surveys during Hajj and Umrah to support service delivery and improve response efficiency.']
     ]
   }
 ];
+
+/* ---------------- education ---------------- */
 
 const EDU = [
   {
@@ -314,17 +392,32 @@ const EDU = [
   },
   {
     st: 'done', t: 'Bachelor of Arabic Language (Hons.)',
-    x: 'Umm Al-Qura University, Saudi Arabia · Arabic for Non-Native Teachers · CGPA 3.04 / 4.00',
+    x: 'Umm Al-Qura University, Saudi Arabia · Arabic for Non-Native Speakers · CGPA 3.04 / 4.00',
     d: '2019 – 2024'
   },
   {
-    st: 'done', t: 'Fazil (Pass / Hons.) — Theology & Islamic Studies',
+    st: 'done', t: 'Diploma in Arabic Language Rehabilitation',
+    x: 'Umm Al-Qura University, Saudi Arabia · CGPA 3.10 / 4.00',
+    d: '2020'
+  },
+  {
+    st: 'done', t: 'Fazil (Pass / Hons.) — Bachelor of Theology & Islamic Studies',
     x: 'Islamic University, Kushtia–Jhenaidah · CGPA 3.25 / 4.00',
     d: '2011 – 2017'
   },
   {
+    st: 'done', t: 'Alim (HSC Equivalent) — Humanities',
+    x: 'Tamirul Millat Kamil Madrasah · GPA 5.00 / 5.00',
+    d: '2014'
+  },
+  {
+    st: 'done', t: 'Dakhil (SSC Equivalent) — Humanities',
+    x: 'Tamirul Millat Kamil Madrasah · GPA 5.00 / 5.00',
+    d: '2012'
+  },
+  {
     st: 'done', t: 'Microsoft SQL Server Database Management & Administration',
-    x: 'BUET (BK-IAC) · RDBMS, T-SQL, CURSOR, aggregates, MSSQL',
+    x: 'BUET (BK-IAC) · RDBMS, DML, SQL aggregate functions, T-SQL, CURSOR, MSSQL',
     d: '2025'
   },
   {
@@ -339,6 +432,8 @@ const EDU = [
   }
 ];
 
+/* ---------------- skills ---------------- */
+
 const SKILLS = [
   {
     g: 'Cloud (AWS)', lv: 'Core strength',
@@ -346,19 +441,27 @@ const SKILLS = [
   },
   {
     g: 'CI/CD & Containers', lv: 'Core strength',
-    s: ['GitHub Actions', 'Docker', 'Docker Compose', 'Trivy', 'Docker Hub', 'Feature-branch workflow']
+    s: ['GitHub Actions', 'Docker', 'Docker Compose', 'Trivy', 'Docker Hub', 'Feature-branch workflow', 'Pre-commit hooks']
   },
   {
     g: 'Linux & Systems', lv: 'Core strength',
     s: ['Ubuntu 24.04', 'Nginx', 'SSH hardening', 'cron', 'logrotate', 'system monitoring', 'load testing', 'systemd']
   },
   {
+    g: 'IaC & Scripting', lv: 'Core strength',
+    s: ['AWS CloudFormation', 'Terraform', 'Bash', 'Python', 'YAML', 'HCL']
+  },
+  {
     g: 'Backend & Data', lv: 'Daily driver',
     s: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'SQL Server', 'SQL', 'JavaScript', 'TypeScript']
   },
   {
-    g: 'Frontend', lv: 'Working knowledge',
+    g: 'Frontend & Mobile', lv: 'Working knowledge',
     s: ['React', 'Next.js', 'Flutter', 'HTML', 'CSS', 'Bootstrap']
+  },
+  {
+    g: 'AI & Automation', lv: 'Working knowledge',
+    s: ['MCP', 'Gemini API', 'n8n', 'REST API design', 'Webhooks']
   },
   {
     g: 'Languages', lv: 'Trilingual',
@@ -366,18 +469,26 @@ const SKILLS = [
   }
 ];
 
+/* ---------------- facts ---------------- */
+
 const FACTS = [
   { b: 'Based in', s: 'Dhaka, Bangladesh — open to relocate to Riyadh' },
   { b: 'Focus', s: 'Junior DevOps Engineer — Linux, Docker, CI/CD, AWS' },
   { b: 'Education', s: 'EMCS, Comilla University · B.A. Hons. Arabic, Umm Al-Qura' },
-  { b: 'Languages', s: 'Bengali (native), English (fluent), Arabic (fluent)' }
+  { b: 'Languages', s: 'Bengali (native), English (fluent), Arabic (fluent)' },
+  { b: 'Published', s: 'django-email-toolkit on PyPI · react-email-toolkit on npm' },
+  { b: 'Availability', s: 'Open to on-site roles in Saudi Arabia and remote positions' }
 ];
+
+/* ---------------- contact ---------------- */
 
 const CONTACT_ROWS = [
   { lb: 'Email', vl: 'raihanroo21@gmail.com', href: 'mailto:raihanroo21@gmail.com' },
   { lb: 'Phone', vl: '+880 1521-107013', href: 'tel:+8801521107013' },
   { lb: 'GitHub', vl: 'github.com/Raihanroo', href: 'https://github.com/Raihanroo' },
   { lb: 'LinkedIn', vl: 'linkedin.com/in/raihan-ashab', href: 'https://linkedin.com/in/raihan-ashab-068021166' },
+  { lb: 'PyPI', vl: 'pypi.org/project/django-email-toolkit', href: 'https://pypi.org/project/django-email-toolkit/' },
+  { lb: 'npm', vl: 'npmjs.com/package/react-email-toolkit', href: 'https://www.npmjs.com/package/react-email-toolkit' },
   { lb: 'Location', vl: 'Dhaka, Bangladesh (UTC+6)' }
 ];
 
@@ -515,7 +626,7 @@ function renderJobs() {
     <div class="xrow rv">
       <div class="xmeta">
         <div class="co">${esc(j.co)}</div>
-        <div class="d">${esc(j.d)}</div>
+        <div class="d">${esc(j.du)}</div>
         <div class="pl">${esc(j.pl)}</div>
       </div>
       <div class="xbody">
