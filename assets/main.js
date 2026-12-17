@@ -1,0 +1,907 @@
+/* =========================================================
+   Raihan Islam — Portfolio: data + interactions
+   ========================================================= */
+'use strict';
+
+/* ---------------- data ---------------- */
+
+const PROFILE = {
+  name: 'Raihan Islam',
+  alias: 'Raihan Islam (Ashab)',
+  role: 'Junior DevOps Engineer',
+  tagline: 'Linux · Docker · CI/CD · AWS',
+  email: 'raihanroo21@gmail.com',
+  phone: '+880 1521-107013',
+  phoneRaw: '+8801521107013',
+  github: 'https://github.com/Raihanroo',
+  linkedin: 'https://linkedin.com/in/raihan-ashab-068021166',
+  location: 'Dhaka, Bangladesh',
+  openTo: 'Open to relocate to Riyadh, Saudi Arabia'
+};
+
+const ROLES = [
+  {
+    href: '#work',
+    t: 'Cloud & DevOps Engineer',
+    also: 'AWS · Docker · CI/CD · Infrastructure as Code',
+    pitch: 'I automate the path from commit to production and keep the infrastructure secure by default.',
+    ev: [
+      'Infrastructure as Code with AWS CloudFormation, provisioned automatically on every push to main',
+      'Keyless GitHub-to-AWS deployments using OIDC federation and a least-privilege IAM role',
+      'Gated CI/CD pipelines in GitHub Actions with linting, unit tests and Trivy vulnerability scans',
+      'Linux hardening: key-only SSH, custom port, disabled root login, automated health checks and log rotation'
+    ],
+    l: 'See the pipelines'
+  },
+  {
+    href: '#work',
+    t: 'Backend & Data Engineer',
+    also: 'Python · Django · PostgreSQL · SQL Server',
+    pitch: 'I build REST APIs and data models, then keep them running when production breaks.',
+    ev: [
+      'Python and Django REST Framework APIs with normalised schemas and tuned SQL queries',
+      'PostgreSQL index tuning and SQL Server administration (MSSQL-DMA, BUET BK-IAC)',
+      'Resolved a live production 502 outage by diagnosing a missing API key and deprecated model configuration',
+      'Automated bulk email dispatch with CC/BCC routing for a Django and Next.js CRM'
+    ],
+    l: 'See the backend work'
+  },
+  {
+    href: '#experience',
+    t: 'Operations & Coordination Lead',
+    also: 'Field operations · Hajj & Umrah · Multilingual',
+    pitch: 'I coordinate people, medical teams and service delivery in high-pressure, live environments.',
+    ev: [
+      'Field operations with the Bangladesh Hajj Mission and the Saudi Red Crescent Authority',
+      'Ground support for pilgrims, special-needs care and crowd navigation during Hajj season',
+      'Operational field surveys, document verification and accurate service record keeping',
+      'Fluent in Bengali, English and Arabic across Bangladesh, Saudi Arabia and international teams'
+    ],
+    l: 'See the field track record'
+  }
+];
+
+const STATS = [
+  { n: '10+', l: 'Cloud & DevOps projects' },
+  { n: '4', l: 'AWS services in production' },
+  { n: '3', l: 'Languages spoken' },
+  { n: '2', l: 'Production outages resolved' }
+];
+
+const HSTATS = [
+  { n: '10+', l: 'Projects' },
+  { n: 'AWS', l: 'Certified track' },
+  { n: 'EMCS', l: 'Comilla Univ.' },
+  { n: 'Dhaka', l: 'UTC+6' }
+];
+
+const PROJECTS = [
+  {
+    id: 'iac-oidc',
+    feat: 1,
+    repo: 'bongodev-cloudformation-github-actions',
+    tags: ['IaC', 'CI/CD', 'Security'],
+    c1: '#3a1340', c2: '#8a2f7c',
+    stack: ['AWS CloudFormation', 'GitHub Actions', 'OIDC', 'IAM', 'EC2', 'VPC', 'Nginx', 'Ubuntu 24.04'],
+    title: 'Infrastructure as Code with GitHub Actions & CloudFormation',
+    metric: '0',
+    ml: 'static AWS keys',
+    sum: 'A CloudFormation template that provisions a VPC, public subnet, security group and an Nginx-configured Ubuntu 24.04 EC2 instance, triggered automatically on every push to main.',
+    val: 'Manual environment setup does not scale and cannot be audited. Declaring the whole network as a template means the environment is reproducible from a single command, and the change history lives in git. The second half of the project removed static credentials entirely — OIDC federation means there is no long-lived access key to leak or rotate.',
+    flow: ['Push to main', 'GitHub Actions triggers', 'OIDC token issued', 'CloudFormation stack created', 'EC2 + Nginx live'],
+    pts: [
+      'CloudFormation template provisions VPC, public subnet, security group and an Ubuntu 24.04 EC2 instance with Nginx configured',
+      'The stack is created and updated automatically by a GitHub Actions workflow on every push to main',
+      'GitHub-to-AWS OIDC federation replaces long-lived access keys with a short-lived, least-privilege IAM role',
+      'Removing static credentials eliminates the largest credential-exposure risk in a CI pipeline',
+      'Everything is reproducible from code — no console clicking and no undocumented manual steps',
+      'Infrastructure and application code are versioned, reviewed and rolled back the same way'
+    ]
+  },
+  {
+    id: 'expense-ci',
+    feat: 1,
+    repo: 'expense-traker-ci-cd',
+    tags: ['CI/CD', 'Containers', 'Security'],
+    c1: '#123a3a', c2: '#1f8a8a',
+    stack: ['GitHub Actions', 'Docker', 'Trivy', 'Docker Hub', 'AWS EC2', 'JavaScript'],
+    title: 'Expense Tracker — secured CI/CD pipeline',
+    metric: '3',
+    ml: 'gates before deploy',
+    sum: 'An end-to-end delivery pipeline that runs automated linting, unit tests and Trivy vulnerability scans before pushing commit-tagged builds to Docker Hub and deploying to AWS EC2.',
+    val: 'Speed without safety is how outages happen. A build that fails a scan never gets published, and images are tagged with the commit SHA so exactly what ran in CI is what runs in production — no mutable "latest" tag ambiguity.',
+    flow: ['Commit', 'Lint + unit test', 'Trivy scan', 'Build image', 'SHA tag to Docker Hub', 'Deploy to EC2'],
+    pts: [
+      'Three gates run before anything ships: linting, unit tests and Trivy vulnerability scanning',
+      'A failing scan blocks publication, so vulnerable images never reach the registry',
+      'Images are tagged with the commit SHA, giving every deployed artefact a traceable identity',
+      'Docker Compose defines the service topology and is deployed straight onto an AWS EC2 instance',
+      'GitHub feature-branch workflow keeps the main branch releasable at all times',
+      'The whole pipeline is visible in the Actions tab — every run shows exactly which stage failed and why'
+    ]
+  },
+  {
+    id: 'mcp-agent',
+    feat: 1,
+    repo: 'ai-docker-monitoring-agent-mcp',
+    tags: ['Automation', 'AI', 'Python'],
+    c1: '#0f2a44', c2: '#2d6ca8',
+    stack: ['Python', 'Docker Compose', 'MCP', 'Gemini API', 'Linux', 'Docker Engine API'],
+    title: 'AI-powered Docker monitoring agent (MCP)',
+    metric: '5',
+    ml: 'diagnostic tools',
+    sum: 'A read-only Model Context Protocol server exposing five Docker Engine diagnostic tools — container status, health and logs — so an AI assistant can investigate container problems without shell access.',
+    val: 'The hard part of MCP is not the model, it is the boundary. Keeping every tool strictly read-only means the agent can diagnose a failing container without any risk of changing it, and the same safety property holds no matter how creative the model gets with tool selection.',
+    flow: ['User question', 'MCP client', 'Read-only tool call', 'Docker Engine API', 'Structured diagnosis'],
+    pts: [
+      'Implemented in Python as a read-only MCP server exposing five Docker Engine diagnostic tools',
+      'Tools cover container status, health state and log retrieval — inspection without mutation',
+      'Validated across five simulated failure and recovery scenarios to prove the diagnosis path holds',
+      'Speeds up container troubleshooting by turning raw Docker output into structured, explained findings',
+      'Docker Compose brings the stack up locally with the MCP server wired to the Docker socket',
+      'Gemini API drives the assistant layer, with the MCP protocol keeping the tool contract provider-neutral'
+    ]
+  },
+  {
+    id: 'backup',
+    feat: 1,
+    repo: 'task-s3-lambda-dynamodb-s3backup_redacted',
+    tags: ['Serverless', 'AWS', 'Automation'],
+    c1: '#2b1a3d', c2: '#7b3fa0',
+    stack: ['AWS Lambda', 'DynamoDB', 'S3', 'EventBridge', 'CloudWatch', 'Python', 'IAM'],
+    title: 'Serverless backup & file-upload pipelines',
+    metric: '2',
+    ml: 'event-driven pipelines',
+    sum: 'Scheduled S3 backups through Lambda triggered by EventBridge, plus an event-driven upload pipeline that captures S3 object metadata and persists it into DynamoDB.',
+    val: 'Backups nobody has tested are not backups. Doing it serverlessly removes the cron host from the failure surface entirely, and per-function IAM roles mean a compromised function cannot reach resources it was never given.',
+    flow: ['EventBridge schedule', 'Lambda trigger', 'Export to S3', 'Log to CloudWatch', 'Metadata to DynamoDB'],
+    pts: [
+      'Automated scheduled S3 data backups using Lambda import/export functions triggered by EventBridge',
+      'Per-function IAM roles give each function only the permissions it needs — no shared credentials',
+      'CloudWatch logging captures every execution, so a failed backup is visible rather than silent',
+      'Event-driven upload pipeline captures S3 object metadata and persists structured records into DynamoDB',
+      'Eliminates the cron host from the failure surface, so there is no server to patch or monitor',
+      'Provides a reliable disaster-recovery path with a documented, repeatable restore procedure'
+    ]
+  },
+  {
+    id: 'email-toolkit',
+    feat: 0,
+    repo: 'Email-Automation-Widget',
+    tags: ['Backend', 'Open Source'],
+    c1: '#1a3324', c2: '#4a8a5c',
+    stack: ['Python', 'Django', 'Django REST Framework', 'React', 'TypeScript', 'PostgreSQL'],
+    title: 'Email automation toolkit (open source)',
+    metric: '2',
+    ml: 'published packages',
+    sum: 'A production CRM email module extracted into two reusable open-source packages — django-email-toolkit on PyPI and react-email-toolkit — eliminating duplicated email code across projects.',
+    val: 'Code that lives inside one application rots the moment a second application needs it. Pulling the module out into published packages forced the API to be generic, and it meant every later project inherited the fixes instead of re-implementing them.',
+    flow: ['Production CRM need', 'Module extracted', 'API generalised', 'Published to PyPI + npm', 'Reused by new projects'],
+    pts: [
+      'Built an email automation module supporting bulk dispatch and CC/BCC routing for a live Django and Next.js CRM',
+      'Extracted into django-email-toolkit (published on PyPI) and react-email-toolkit (published on npm)',
+      'Eliminated cross-project code duplication — new projects consume the package instead of copying it',
+      'Removes a manual outreach bottleneck that previously needed one person to send every batch',
+      'Backend built on Django REST Framework with PostgreSQL, frontend on React with TypeScript',
+      'Publishing to public registries forced the API to be generic, documented and versioned'
+    ]
+  },
+  {
+    id: 'linux-hardening',
+    feat: 0,
+    repo: 'Docker_Watch',
+    tags: ['Linux', 'Security', 'Ops'],
+    c1: '#3d2a1a', c2: '#b07a3c',
+    stack: ['Bash', 'Linux', 'SSH', 'cron', 'logrotate', 'stress', 'tmpfs'],
+    title: 'Linux load testing & system hardening lab',
+    metric: '5',
+    ml: 'min health checks',
+    sum: 'Bash routines that isolate a restricted service account, mount a tmpfs volume and run live-monitored CPU, memory and disk stress tests — paired with hardened SSH and automated health checks.',
+    val: 'Hardening a server is only meaningful if you can also show it survives load. Running the stress tests against the hardened configuration proves the SSH lockdown and the automated health checks work under pressure, not just on an idle machine.',
+    flow: ['Isolate service account', 'Mount tmpfs', 'Run stress tests', 'Monitor live', 'Harden SSH', 'Automate checks'],
+    pts: [
+      'Scripted Bash routines isolate a restricted service account and mount a tmpfs volume for isolated testing',
+      'Executed live-monitored CPU, memory and disk stress tests to benchmark system stability under peak load',
+      'Fortified SSH access with key-only login, a custom port, and disabled root and password authentication',
+      'Restricted SSH to a single allowed user, closing off the default credential paths entirely',
+      'Automated five-minute health checks, nightly cleanups and daily log rotation via cron',
+      'Logrotate keeps disk usage bounded without manual cleanup, so a degraded disk cannot take the host down'
+    ]
+  },
+  {
+    id: 'fems',
+    feat: 0,
+    repo: 'expense',
+    tags: ['Full-Stack', 'Backend'],
+    c1: '#123a3a', c2: '#1f8a8a',
+    stack: ['Flutter', 'Django REST Framework', 'PostgreSQL', 'RBAC', 'REST API'],
+    title: 'Family expense management system',
+    metric: '25+',
+    ml: 'REST endpoints',
+    sum: 'A multi-user expense tracking platform with role-based access control, automated spending-threshold budget alerts and more than 25 REST API endpoints backed by PostgreSQL.',
+    val: 'Budget alerts only work if they fire before the money is gone, not after. Threshold checks run on write, so the alert reflects the transaction that crossed the line rather than a nightly reconciliation that arrives too late to act on.',
+    flow: ['User logs in', 'RBAC checks role', 'Expense recorded', 'Threshold evaluated', 'Budget alert fired'],
+    pts: [
+      'Delivered a multi-user platform with role-based access control on every endpoint',
+      'Automated spending-threshold budget alerts that fire as a transaction crosses the limit',
+      'More than 25 REST API endpoints built on Django REST Framework and backed by PostgreSQL',
+      'Flutter frontend delivers one codebase across mobile and desktop',
+      'Per-user data isolation enforced at the API layer rather than relying on the client',
+      'Modular Django application structure keeps each feature independently testable'
+    ]
+  },
+  {
+    id: 'log-monitoring',
+    feat: 0,
+    repo: 'log-monitoring',
+    tags: ['Automation', 'Ops'],
+    c1: '#0f2a44', c2: '#2d6ca8',
+    stack: ['Python', 'Linux', 'logrotate', 'cron', 'systemd'],
+    title: 'Log monitoring & rotation automation',
+    metric: '24/7',
+    ml: 'log coverage',
+    sum: 'Automated log rotation, health checks and cleanup routines for Linux services, keeping disk usage bounded and failures visible without manual intervention.',
+    val: 'Unmonitored servers fail quietly. Turning logs into a rotation and alerting routine means a full disk or a dead service surfaces as a notification instead of as an outage discovered by a user.',
+    flow: ['Service writes logs', 'Rotation triggers', 'Files compressed + archived', 'Health check runs', 'Cleanup on schedule'],
+    pts: [
+      'Automated daily log rotation so disk usage stays bounded on long-running hosts',
+      'Five-minute health checks catch a stopped or degraded service quickly',
+      'Nightly cleanup routines remove stale artefacts on a predictable schedule',
+      'Written in Python and Bash so it runs anywhere a shell does',
+      'Covers the observability gap between "it deployed" and "it is still running"',
+      'Designed to be idempotent — running it twice produces the same result, never duplicate files'
+    ]
+  }
+];
+
+const JOBS = [
+  {
+    co: 'Innovative TechWorks Group',
+    d: 'Backend & Automation Intern',
+    du: 'Internship',
+    pl: 'Dhaka, Bangladesh',
+    t: 'Backend & Automation Intern',
+    b: [
+      ['Email automation at scale', 'Engineered an email automation module supporting bulk dispatch and CC/BCC routing for a live Django and Next.js CRM, removing a manual outreach bottleneck.'],
+      ['Production incident recovery', 'Resolved a critical production 502 outage by diagnosing a missing API key and deprecated model configuration, restoring uninterrupted service availability.'],
+      ['Data architecture', 'Architected normalised database schemas, tuned SQL queries and built Django REST Framework endpoints to improve data retrieval efficiency.'],
+      ['Release coordination', 'Coordinated feature-branch merges and staging releases with the project lead inside an agile workflow, maintaining clean version control and reliable deployments.']
+    ]
+  },
+  {
+    co: 'Innovative Skills Ltd',
+    d: 'Backend AI Developer Intern',
+    du: 'Internship',
+    pl: 'Dhaka, Bangladesh',
+    t: 'Backend AI Developer Intern',
+    b: [
+      ['API development', 'Developed Python and Django REST APIs that exposed backend data processing to clients and internal workflows.'],
+      ['Query performance', 'Tuned PostgreSQL indexes to reduce latency on the paths that mattered most under real usage.'],
+      ['AI integration', 'Integrated AI-driven automation workflows into backend data processing, connecting model output to the existing application flow.']
+    ]
+  },
+  {
+    co: 'Bangladesh Hajj Mission, Makkah Division',
+    d: 'Executive Officer (Contractual)',
+    du: 'Hajj Season',
+    pl: 'Makkah, Saudi Arabia',
+    t: 'Executive Officer — Hajj Operations',
+    b: [
+      ['Health assistance coordination', 'Supported Bangladeshi pilgrims during Hajj by coordinating health assistance and rapid response through call centres and medical teams.'],
+      ['Field surveys', 'Conducted field surveys and verified essential pilgrim documentation to support official reporting and service delivery.'],
+      ['Record accuracy', 'Maintained accurate service records across Hajj and Umrah operations for audit and follow-up.']
+    ]
+  },
+  {
+    co: 'Saudi Red Crescent Authority',
+    d: 'Executive Officer (Contractual)',
+    du: 'Hajj Season',
+    pl: 'Saudi Arabia',
+    t: 'Executive Officer — Pilgrim Health & Field Support',
+    b: [
+      ['Ground support', 'Assisted pilgrims on the ground with emergency health support, crowd navigation and special-needs care.'],
+      ['Medical coordination', 'Coordinated directly with medical personnel during live operations where response time mattered.'],
+      ['Operational surveys', 'Participated in operational field surveys during Hajj and Umrah to improve service delivery and response efficiency.']
+    ]
+  }
+];
+
+const EDU = [
+  {
+    st: 'done', t: 'Executive Master of Computer Science',
+    x: 'Comilla University, Bangladesh · CGPA 3.38 / 4.00',
+    d: '2024 – 2026'
+  },
+  {
+    st: 'done', t: 'Bachelor of Arabic Language (Hons.)',
+    x: 'Umm Al-Qura University, Saudi Arabia · Arabic for Non-Native Teachers · CGPA 3.04 / 4.00',
+    d: '2019 – 2024'
+  },
+  {
+    st: 'done', t: 'Fazil (Pass / Hons.) — Theology & Islamic Studies',
+    x: 'Islamic University, Kushtia–Jhenaidah · CGPA 3.25 / 4.00',
+    d: '2011 – 2017'
+  },
+  {
+    st: 'done', t: 'Microsoft SQL Server Database Management & Administration',
+    x: 'BUET (BK-IAC) · RDBMS, T-SQL, CURSOR, aggregates, MSSQL',
+    d: '2025'
+  },
+  {
+    st: 'done', t: 'Cloud Engineering Master Class',
+    x: 'BongoDev · AWS (EC2, VPC, IAM, Lambda, S3, DynamoDB), Docker, CI/CD, Linux administration',
+    d: '2025'
+  },
+  {
+    st: 'done', t: 'Web Design',
+    x: 'Creative IT Institute · HTML, CSS, Bootstrap',
+    d: '2022'
+  }
+];
+
+const SKILLS = [
+  {
+    g: 'Cloud (AWS)', lv: 'Core strength',
+    s: ['EC2', 'VPC', 'IAM', 'OIDC', 'Lambda', 'S3', 'DynamoDB', 'EventBridge', 'CloudWatch', 'CloudFormation']
+  },
+  {
+    g: 'CI/CD & Containers', lv: 'Core strength',
+    s: ['GitHub Actions', 'Docker', 'Docker Compose', 'Trivy', 'Docker Hub', 'Feature-branch workflow']
+  },
+  {
+    g: 'Linux & Systems', lv: 'Core strength',
+    s: ['Ubuntu 24.04', 'Nginx', 'SSH hardening', 'cron', 'logrotate', 'system monitoring', 'load testing', 'systemd']
+  },
+  {
+    g: 'Backend & Data', lv: 'Daily driver',
+    s: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'SQL Server', 'SQL', 'JavaScript', 'TypeScript']
+  },
+  {
+    g: 'Frontend', lv: 'Working knowledge',
+    s: ['React', 'Next.js', 'Flutter', 'HTML', 'CSS', 'Bootstrap']
+  },
+  {
+    g: 'Languages', lv: 'Trilingual',
+    s: ['Bengali (native)', 'English (fluent)', 'Arabic (fluent)']
+  }
+];
+
+const FACTS = [
+  { b: 'Based in', s: 'Dhaka, Bangladesh — open to relocate to Riyadh' },
+  { b: 'Focus', s: 'Junior DevOps Engineer — Linux, Docker, CI/CD, AWS' },
+  { b: 'Education', s: 'EMCS, Comilla University · B.A. Hons. Arabic, Umm Al-Qura' },
+  { b: 'Languages', s: 'Bengali (native), English (fluent), Arabic (fluent)' }
+];
+
+const CONTACT_ROWS = [
+  { lb: 'Email', vl: 'raihanroo21@gmail.com', href: 'mailto:raihanroo21@gmail.com' },
+  { lb: 'Phone', vl: '+880 1521-107013', href: 'tel:+8801521107013' },
+  { lb: 'GitHub', vl: 'github.com/Raihanroo', href: 'https://github.com/Raihanroo' },
+  { lb: 'LinkedIn', vl: 'linkedin.com/in/raihan-ashab', href: 'https://linkedin.com/in/raihan-ashab-068021166' },
+  { lb: 'Location', vl: 'Dhaka, Bangladesh (UTC+6)' }
+];
+
+/* ---------------- helpers ---------------- */
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+
+const ARROW = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+/* ---------------- hero headline ---------------- */
+
+function typeHeadline() {
+  const h1 = $('#h1');
+  if (!h1) return;
+  const lines = [
+    'Automating the path',
+    'from <em>commit</em> to <em>production</em>.'
+  ];
+  let delay = 0;
+  h1.innerHTML = lines
+    .map((line) => {
+      const parts = line.split(/(<em>.*?<\/em>)/g).filter(Boolean);
+      const out = parts.map((part) => {
+        if (part.startsWith('<em>')) {
+          const inner = part.replace(/<\/?em>/g, '');
+          delay += 1;
+          return `<em class="c" style="animation-delay:${(delay * 0.09).toFixed(2)}s">${inner}</em>`;
+        }
+        return part
+          .split(' ')
+          .filter(Boolean)
+          .map((w) => {
+            delay += 1;
+            return `<span class="c" style="animation-delay:${(delay * 0.09).toFixed(2)}s">${w}</span>`;
+          })
+          .join(' ');
+      });
+      return `<span class="ln">${out.join(' ')}</span>`;
+    })
+    .join('');
+}
+
+/* ---------------- render: stats ---------------- */
+
+function renderStats() {
+  const h = $('#hstats');
+  if (h) h.innerHTML = HSTATS.map((s) => `<div class="st"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join('');
+
+  const m = $('#mstats');
+  if (m) m.innerHTML = STATS.map((s) => `<div class="ms"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join('');
+}
+
+/* ---------------- render: roles ---------------- */
+
+function renderRoles() {
+  const box = $('#tracks');
+  if (!box) return;
+  box.innerHTML = ROLES.map((r) => `
+    <article class="track rv">
+      <span class="rt">${esc(r.t)}</span>
+      <h3>${esc(r.also)}</h3>
+      <p class="pitch">${esc(r.pitch)}</p>
+      <ul>${r.ev.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>
+      <a class="lnk" href="${esc(r.href)}">${esc(r.l)} →</a>
+    </article>`).join('');
+}
+
+/* ---------------- render: projects ---------------- */
+
+let activeFilter = 'All';
+
+function filterTags() {
+  const set = new Set();
+  PROJECTS.forEach((p) => p.tags.forEach((t) => set.add(t)));
+  return ['All', ...Array.from(set)];
+}
+
+function renderFilters() {
+  const box = $('#filters');
+  if (!box) return;
+  box.innerHTML = filterTags()
+    .map((t) => `<button type="button" data-f="${esc(t)}" aria-pressed="${t === activeFilter}">${esc(t)}</button>`)
+    .join('');
+
+  box.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-f]');
+    if (!btn) return;
+    activeFilter = btn.dataset.f;
+    $$('button[data-f]', box).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === activeFilter)));
+    renderProjects();
+  });
+}
+
+function renderProjects() {
+  const grid = $('#pgrid');
+  if (!grid) return;
+  const list = PROJECTS.filter((p) => activeFilter === 'All' || p.tags.includes(activeFilter));
+
+  grid.innerHTML = list.map((p, i) => `
+    <article class="pcard rv" tabindex="0" role="button" data-id="${esc(p.id)}" aria-label="${esc(p.title)} — open details">
+      <span class="arrow" aria-hidden="true">${ARROW}</span>
+      <div class="thumb" style="background:linear-gradient(135deg,${esc(p.c1)},${esc(p.c2)})">
+        <span class="mono">${esc(p.metric)}</span>
+      </div>
+      <div class="body">
+        <h3>${esc(p.title)}</h3>
+        <p class="sum">${esc(p.sum)}</p>
+        <div class="tagsrow">
+          <span class="metric"><b>${esc(p.metric)}</b>${esc(p.ml)}</span>
+          ${p.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}
+        </div>
+      </div>
+      ${p.repo ? `<a class="repolink" href="https://github.com/Raihanroo/${esc(p.repo)}" target="_blank" rel="noopener noreferrer" aria-label="View ${esc(p.title)} on GitHub" onclick="event.stopPropagation()"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><span>Code</span></a>` : ''}
+    </article>`).join('');
+
+  $$('.pcard', grid).forEach((card, i) => {
+    card.style.transitionDelay = `${Math.min(i, 5) * 45}ms`;
+  });
+
+  observeReveal(grid);
+}
+
+/* ---------------- render: experience ---------------- */
+
+function renderJobs() {
+  const box = $('#xl');
+  if (!box) return;
+  box.innerHTML = JOBS.map((j) => `
+    <div class="xrow rv">
+      <div class="xmeta">
+        <div class="co">${esc(j.co)}</div>
+        <div class="d">${esc(j.d)}</div>
+        <div class="pl">${esc(j.pl)}</div>
+      </div>
+      <div class="xbody">
+        <h3>${esc(j.t)}</h3>
+        <div class="bl">
+          ${j.b.map((b) => `<div class="bitem"><b>${esc(b[0])}</b><p>${esc(b[1])}</p></div>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ---------------- render: skills / education / facts / contact ---------------- */
+
+function renderSkills() {
+  const box = $('#skg');
+  if (!box) return;
+  box.innerHTML = SKILLS.map((g) => `
+    <div class="skgroup rv">
+      <h4>${esc(g.g)}</h4>
+      <div class="sk">${g.s.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+      <div class="lv">${esc(g.lv)}</div>
+    </div>`).join('');
+}
+
+function renderEdu() {
+  const box = $('#edu');
+  if (!box) return;
+  box.innerHTML = EDU.map((e) => `
+    <div class="ecard rv">
+      <span class="st">${e.st === 'done' ? 'Completed' : 'In progress'}</span>
+      <div class="t">${esc(e.t)}</div>
+      <div class="x">${esc(e.x)}</div>
+      <div class="d">${esc(e.d)}</div>
+    </div>`).join('');
+}
+
+function renderFacts() {
+  const box = $('#facts');
+  if (!box) return;
+  box.innerHTML = FACTS.map((f) => `<div class="f"><b>${esc(f.b)}</b><span>${esc(f.s)}</span></div>`).join('');
+}
+
+function renderContact() {
+  const box = $('#cl');
+  if (!box) return;
+  box.innerHTML = CONTACT_ROWS.map((r) => `
+    <div class="row">
+      <span class="lb">${esc(r.lb)}</span>
+      ${r.href
+        ? `<a class="vl" href="${esc(r.href)}"${r.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(r.vl)}</a>`
+        : `<span class="vl">${esc(r.vl)}</span>`}
+    </div>`).join('');
+}
+
+/* ---------------- project modal ---------------- */
+
+let lastFocus = null;
+
+function openProject(id) {
+  const p = PROJECTS.find((x) => x.id === id);
+  const modal = $('#modal');
+  const mbox = $('#mbox');
+  if (!p || !modal || !mbox) return;
+
+  lastFocus = document.activeElement;
+
+  mbox.innerHTML = `
+    <div class="mhead">
+      <span class="bar2" style="background:linear-gradient(${esc(p.c2)},${esc(p.c1)})"></span>
+      <div class="ht">
+        <h3 id="mTitle">${esc(p.title)}</h3>
+        <p class="msub">${esc(p.sum)}</p>
+      </div>
+      <button class="mclose" type="button" data-close aria-label="Close">${CLOSE}</button>
+    </div>
+    <div class="mbody">
+      <div class="msec">
+        <h4>Why it matters</h4>
+        <p>${esc(p.val)}</p>
+      </div>
+      <div class="msec">
+        <h4>How it works</h4>
+        <div class="flow">${p.flow.map((f, i) => `${i ? '<span class="fa">→</span>' : ''}<span class="fn">${esc(f)}</span>`).join('')}</div>
+      </div>
+      <div class="msec">
+        <h4>What I built</h4>
+        <ul>${p.pts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <div class="msec">
+        <h4>Stack</h4>
+        <div class="mstack">${p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <a class="btn pri" href="#contact" data-close>Discuss this project ${ARROW}</a>
+      ${p.repo ? `<a class="btn" href="https://github.com/Raihanroo/${esc(p.repo)}" target="_blank" rel="noopener noreferrer">View source on GitHub</a>` : '<a class="btn" href="https://github.com/Raihanroo" target="_blank" rel="noopener noreferrer">See more on GitHub</a>'}
+    </div>`;
+
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const closeBtn = $('.mclose', mbox);
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeProject() {
+  const modal = $('#modal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+/* ---------------- nav / drawer ---------------- */
+
+function initNav() {
+  const nav = $('#nav');
+  const bar = $('#bar');
+  const drawer = $('#drawer');
+  const menuBtn = $('#menuBtn');
+  const drawerClose = $('#drawerClose');
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (nav) nav.classList.toggle('sc', y > 40);
+    if (bar) {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? `${(y / h) * 100}%` : '0%';
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const setDrawer = (open) => {
+    if (!drawer) return;
+    drawer.hidden = !open;
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
+  if (menuBtn) menuBtn.addEventListener('click', () => setDrawer(drawer.hidden));
+  if (drawerClose) drawerClose.addEventListener('click', () => setDrawer(false));
+  if (drawer) {
+    drawer.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setDrawer(false);
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (drawer && !drawer.hidden) setDrawer(false);
+      closeProject();
+    }
+  });
+
+  // active section highlight
+  const links = $$('.nlinks a');
+  const secs = links
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  if (secs.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${en.target.id}`));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach((s) => io.observe(s));
+  }
+}
+
+/* ---------------- reveal on scroll ---------------- */
+
+let revealObserver = null;
+
+function observeReveal(root) {
+  const items = $$('.rv', root || document);
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((i) => i.classList.add('in'));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  }
+  items.forEach((i) => {
+    if (!i.classList.contains('in')) revealObserver.observe(i);
+  });
+}
+
+/* ---------------- hero canvas ---------------- */
+
+function initCanvas() {
+  const cv = $('#pc');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf = null;
+  let W = 0;
+  let H = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const nodes = [];
+  const COUNT = 46;
+
+  function resize() {
+    const rect = cv.getBoundingClientRect();
+    W = rect.width;
+    H = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(W * dpr));
+    cv.height = Math.max(1, Math.round(H * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+
+  function seed() {
+    nodes.length = 0;
+    for (let i = 0; i < COUNT; i++) {
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        r: 1 + Math.random() * 2.2,
+        hot: Math.random() > 0.82
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // links
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 20000) {
+          const alpha = (1 - Math.sqrt(d2) / 141) * 0.2;
+          ctx.strokeStyle = `rgba(20,18,17,${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // nodes
+    nodes.forEach((n) => {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.hot ? 'rgba(255,106,19,.85)' : 'rgba(20,18,17,.32)';
+      ctx.fill();
+      if (n.hot) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r * 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,106,19,.10)';
+        ctx.fill();
+      }
+    });
+  }
+
+  function step() {
+    nodes.forEach((n) => {
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+    });
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  if (reduce) {
+    draw();
+  } else {
+    step();
+  }
+
+  // pause when offscreen
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting && !raf) {
+          step();
+        } else if (!en.isIntersecting && raf) {
+          cancelAnimationFrame(raf);
+          raf = null;
+        }
+      });
+    }, { threshold: 0 });
+    io.observe(cv);
+  }
+}
+
+/* ---------------- project card interactions ---------------- */
+
+function initCards() {
+  const grid = $('#pgrid');
+  if (!grid) return;
+  grid.addEventListener('click', (e) => {
+    const card = e.target.closest('.pcard');
+    if (card) openProject(card.dataset.id);
+  });
+  grid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.pcard');
+    if (!card) return;
+    e.preventDefault();
+    openProject(card.dataset.id);
+  });
+}
+
+function initModal() {
+  const modal = $('#modal');
+  if (!modal) return;
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal || e.target.closest('[data-close]')) {
+      if (e.target.closest('a[href^="#"]')) {
+        // let the anchor scroll work
+      }
+      closeProject();
+    }
+  });
+  // focus trap
+  modal.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = $$('button, a[href], [tabindex]:not([tabindex="-1"])', modal)
+      .filter((el) => el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0];
+    const last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+}
+
+/* ---------------- boot ---------------- */
+
+function init() {
+  typeHeadline();
+  renderStats();
+  renderRoles();
+  renderFilters();
+  renderProjects();
+  renderJobs();
+  renderSkills();
+  renderEdu();
+  renderFacts();
+  renderContact();
+
+  initNav();
+  initCanvas();
+  initCards();
+  initModal();
+
+  observeReveal(document);
+
+  const yr = $('#yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
