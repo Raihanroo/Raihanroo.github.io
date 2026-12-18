@@ -58,6 +58,10 @@ button linking to `https://github.com/Raihanroo/<repo>` and the modal shows a
 Colours and spacing are CSS custom properties in the `:root` block of
 `assets/styles.css`.
 
+The public CV is `assets/Raihan_Islam_DevOps_STAR_Resume-v6.pdf`, linked from
+the hero and contact sections. Replace the PDF and keep both links in
+`index.html` in sync when updating the resume.
+
 ## Local preview
 
 ```bash
