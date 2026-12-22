@@ -21,14 +21,13 @@ assets/main.js      content data, rendering and interactions
 
 ## Sections
 
-1. **Hero** — animated headline, live canvas particle network, key stats
+1. **Hero** — animated headline, live canvas particle network, a portrait with a 360° tag orbit, key stats
 2. **Summary** — short positioning statement and headline numbers
-3. **Roles** — three tracks (Cloud & DevOps, Backend & Data, Operations & Coordination)
+3. **Roles** — three tracks (Cloud & DevOps, Backend & Data, Linux & Systems)
 4. **Projects** — filterable card grid; every card opens a detail modal with
    rationale, a flow diagram, implementation notes and the stack, and links to the
    matching GitHub repository
-5. **Experience** — backend and automation internships, plus two Hajj-season
-   operations roles
+5. **Experience** — backend and automation internships
 6. **About** — background, focus and availability
 7. **Skills** — toolkit grouped by what it is used for
 8. **Education** — degrees and professional training

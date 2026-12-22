@@ -283,6 +283,7 @@ ul{margin:0;padding:0;list-style:none}
   box-shadow:0 50px 90px -40px rgba(60,40,30,.5);
 }
 .card3::after{content:"R.";font:400 110px var(--serif);font-style:italic;color:var(--orgt)}
+.card3 img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
 .ph:hover .card3{transform:rotateY(-3deg) rotateX(1deg)}
 .ph .tag{
   position:absolute;right:-14px;bottom:28px;padding:12px 16px;border-radius:16px;
@@ -413,3 +414,68 @@ ul{margin:0;padding:0;list-style:none}
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ---------------- hero orbit: portrait + 360° tag ring ---------------- */
+.hcopy{max-width:min(900px,58vw)}
+.orb{
+  position:absolute;right:max(3vw,10px);top:50%;transform:translateY(-50%);
+  width:min(38vw,470px);aspect-ratio:1/1.12;
+  z-index:1;pointer-events:none;perspective:900px;
+}
+.orb-glow{
+  position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,106,19,.22) 0%,rgba(255,106,19,.06) 45%,transparent 70%);
+  filter:blur(8px);
+}
+.orb-photo{
+  position:absolute;left:50%;bottom:0;width:74%;transform:translateX(-50%);
+  transform-style:preserve-3d;transition:transform .6s var(--ease);z-index:2;
+}
+.orb-photo img{
+  width:100%;height:auto;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);
+}
+.orb-ring{position:absolute;inset:0;z-index:0}
+.orb-ring::before{
+  content:"";position:absolute;left:50%;top:50%;
+  width:92%;aspect-ratio:1;transform:translate(-50%,-50%) scaleY(.3);
+  border-radius:50%;border:1px dashed var(--line2);
+}
+.orb-chip{
+  position:absolute;left:50%;top:50%;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font:500 12.5px/1 var(--sans);letter-spacing:-.01em;color:var(--ink);
+  padding:9px 13px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line2);
+  box-shadow:0 12px 26px -16px rgba(60,40,30,.5);
+  will-change:transform,opacity;
+}
+.orb-chip i{width:7px;height:7px;border-radius:50%;background:var(--org);display:block}
+.orb-chip:nth-child(3n) i{background:var(--ink)}
+.orb-chip:nth-child(3n+2) i{background:var(--dim)}
+
+@media (max-width:860px){ .orb{display:none} .hcopy{max-width:900px} }
+@media (prefers-reduced-motion: reduce){
+  .orb-photo{transition:none}
+}
+
+/* ---------------- particle formation: dots assemble into the portrait ---------------- */
+.orb-form{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;transition:opacity .7s ease}
+.orb-form.done{opacity:0}
+.orb-photo{transition:opacity .9s ease .1s, transform .6s var(--ease)}
+.orb-photo.pending{opacity:0}
+
+
+/* ---------------- hero: keep headline clear of the portrait ---------------- */
+@media (min-width:861px){
+  .hcopy{max-width:56%}
+  .hcopy h1{font-size:clamp(40px,5vw,76px)}
+  .orb{width:min(34vw,420px);right:max(2vw,8px)}
+}
+
+/* ---------------- hero text always sits above the portrait ---------------- */
+.orb{z-index:0}
+.hcopy{position:relative;z-index:2}
+.legend,.hint{z-index:2}
