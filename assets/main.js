@@ -29,7 +29,7 @@ const ROLES = [
     also: 'AWS · Docker · CI/CD · Infrastructure as Code',
     pitch: 'I automate the path from commit to production and keep the infrastructure secure by default.',
     ev: [
-      'Infrastructure as Code with AWS CloudFormation and Terraform — a VPC, subnet, security group and EC2 instance provisioned from a template on every push to main',
+      'Infrastructure as Code with AWS CloudFormation — a VPC, subnet, security group and Ubuntu 24.04 EC2 instance provisioned from a template on every push to main',
       'Keyless GitHub-to-AWS deployments using OIDC federation with a least-privilege IAM role, removing static credential exposure entirely',
       'Gated CI/CD pipelines in GitHub Actions running linting, unit tests and Trivy vulnerability scans before anything is published',
       'Linux hardening: key-only SSH, custom port, disabled root and password authentication, automated health checks and log rotation'
@@ -50,17 +50,17 @@ const ROLES = [
     l: 'See the backend work'
   },
   {
-    href: '#experience',
-    t: 'Operations & Coordination Lead',
-    also: 'Hajj & Umrah field operations · Trilingual',
-    pitch: 'I coordinate people, medical teams and service delivery in live, high-pressure environments.',
+    href: '#work',
+    t: 'Linux & Systems Engineer',
+    also: 'Ubuntu · Nginx · SSH hardening · Bash',
+    pitch: 'I harden Linux servers and test them under load, then automate the upkeep so they stay stable.',
     ev: [
-      'Field operations with the Bangladesh Hajj Mission (Makkah Division) and the Saudi Red Crescent Authority',
-      'Ground support for pilgrims, special-needs care, emergency health assistance and crowd navigation during Hajj season',
-      'Operational field surveys, essential document verification and accurate service record keeping for official reporting',
-      'Fluent in Bengali, English and Arabic across Bangladesh, Saudi Arabia and international teams'
+      'Scripted Bash routines to isolate a restricted service account and run live-monitored CPU, memory and disk stress tests',
+      'SSH hardened with key-only login, a custom port and root/password authentication disabled, limited to one allowed user',
+      'Automated 5-minute health checks, nightly cleanups and daily log rotation with cron and logrotate',
+      'Ubuntu 24.04 EC2 instances with Nginx, configured from CloudFormation templates'
     ],
-    l: 'See the field track record'
+    l: 'See the lab'
   }
 ];
 
@@ -355,30 +355,6 @@ const JOBS = [
       ['Query performance', 'Tuned PostgreSQL indexes to accelerate backend data processing and reduce latency on the paths that mattered most under real usage.'],
       ['AI integration', 'Integrated AI-driven automation workflows into backend data processing, connecting model output to the existing application flow.']
     ]
-  },
-  {
-    co: 'Bangladesh Hajj Mission, Makkah Division',
-    d: 'Executive Officer (Contractual)',
-    du: 'Hajj season — contract',
-    pl: 'Makkah, Saudi Arabia',
-    t: 'Executive Officer — Hajj Operations',
-    b: [
-      ['Health assistance coordination', 'Supported Bangladeshi pilgrims during the Hajj period by coordinating health assistance and rapid response through call centres and medical teams.'],
-      ['Field surveys', 'Conducted field surveys, verified essential pilgrim documentation and maintained accurate service records for Hajj and Umrah operations and official reporting.'],
-      ['Operational delivery', 'Coordinated between medical teams, call centres and field support units during the highest-pressure days of the pilgrimage calendar.']
-    ]
-  },
-  {
-    co: 'Saudi Red Crescent Authority',
-    d: 'Executive Officer (Contractual)',
-    du: 'Hajj season — contract',
-    pl: 'Saudi Arabia',
-    t: 'Executive Officer — Pilgrim Health & Field Support',
-    b: [
-      ['Ground support', 'Assisted pilgrims on the ground with emergency health support, crowd navigation and special-needs care.'],
-      ['Medical coordination', 'Coordinated directly with medical personnel during live operations where response time mattered.'],
-      ['Operational surveys', 'Participated in operational field surveys during Hajj and Umrah to support service delivery and improve response efficiency.']
-    ]
   }
 ];
 
@@ -387,48 +363,23 @@ const JOBS = [
 const EDU = [
   {
     st: 'done', t: 'Executive Master of Computer Science',
-    x: 'Comilla University, Bangladesh · CGPA 3.38 / 4.00',
+    x: 'Comilla University, Bangladesh',
     d: '2024 – 2026'
   },
   {
-    st: 'done', t: 'Bachelor of Arabic Language (Hons.)',
-    x: 'Umm Al-Qura University, Saudi Arabia · Arabic for Non-Native Speakers · CGPA 3.04 / 4.00',
+    st: 'done', t: 'Bachelor of Arabic Language',
+    x: 'Umm Al-Qura University, Saudi Arabia',
     d: '2019 – 2024'
   },
   {
-    st: 'done', t: 'Diploma in Arabic Language Rehabilitation',
-    x: 'Umm Al-Qura University, Saudi Arabia · CGPA 3.10 / 4.00',
-    d: '2020'
-  },
-  {
-    st: 'done', t: 'Fazil (Pass / Hons.) — Bachelor of Theology & Islamic Studies',
-    x: 'Islamic University, Kushtia–Jhenaidah · CGPA 3.25 / 4.00',
-    d: '2011 – 2017'
-  },
-  {
-    st: 'done', t: 'Alim (HSC Equivalent) — Humanities',
-    x: 'Tamirul Millat Kamil Madrasah · GPA 5.00 / 5.00',
-    d: '2014'
-  },
-  {
-    st: 'done', t: 'Dakhil (SSC Equivalent) — Humanities',
-    x: 'Tamirul Millat Kamil Madrasah · GPA 5.00 / 5.00',
-    d: '2012'
+    st: 'done', t: 'Cloud Engineering Master Class',
+    x: 'BongoDev · AWS Lambda, DynamoDB, S3, EventBridge',
+    d: ''
   },
   {
     st: 'done', t: 'Microsoft SQL Server Database Management & Administration',
-    x: 'BUET (BK-IAC) · RDBMS, DML, SQL aggregate functions, T-SQL, CURSOR, MSSQL',
-    d: '2025'
-  },
-  {
-    st: 'done', t: 'Cloud Engineering Master Class',
-    x: 'BongoDev · AWS (EC2, VPC, IAM, Lambda, S3, DynamoDB), Docker, CI/CD, Linux administration',
-    d: '2025'
-  },
-  {
-    st: 'done', t: 'Web Design',
-    x: 'Creative IT Institute · HTML, CSS, Bootstrap',
-    d: '2022'
+    x: 'MSSQL-DMA',
+    d: ''
   }
 ];
 
@@ -436,36 +387,36 @@ const EDU = [
 
 const SKILLS = [
   {
+    g: 'CI/CD & Containers', lv: 'Core strength',
+    s: ['GitHub Actions', 'Docker', 'Docker Compose', 'Docker Hub', 'Trivy', 'Feature-branch workflow']
+  },
+  {
     g: 'Cloud (AWS)', lv: 'Core strength',
     s: ['EC2', 'VPC', 'IAM', 'OIDC', 'Lambda', 'S3', 'DynamoDB', 'EventBridge', 'CloudWatch', 'CloudFormation']
   },
   {
-    g: 'CI/CD & Containers', lv: 'Core strength',
-    s: ['GitHub Actions', 'Docker', 'Docker Compose', 'Trivy', 'Docker Hub', 'Feature-branch workflow', 'Pre-commit hooks']
-  },
-  {
     g: 'Linux & Systems', lv: 'Core strength',
-    s: ['Ubuntu 24.04', 'Nginx', 'SSH hardening', 'cron', 'logrotate', 'system monitoring', 'load testing', 'systemd']
+    s: ['Ubuntu', 'Nginx', 'SSH hardening', 'cron', 'logrotate', 'system monitoring', 'load testing']
   },
   {
     g: 'IaC & Scripting', lv: 'Core strength',
-    s: ['AWS CloudFormation', 'Terraform', 'Bash', 'Python', 'YAML', 'HCL']
+    s: ['AWS CloudFormation', 'Bash', 'Python', 'YAML']
   },
   {
     g: 'Backend & Data', lv: 'Daily driver',
-    s: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'SQL Server', 'SQL', 'JavaScript', 'TypeScript']
+    s: ['Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'SQL Server', 'SQL', 'JavaScript']
   },
   {
     g: 'Frontend & Mobile', lv: 'Working knowledge',
-    s: ['React', 'Next.js', 'Flutter', 'HTML', 'CSS', 'Bootstrap']
+    s: ['React', 'Next.js', 'TypeScript', 'Flutter', 'HTML', 'CSS']
   },
   {
     g: 'AI & Automation', lv: 'Working knowledge',
-    s: ['MCP', 'Gemini API', 'n8n', 'REST API design', 'Webhooks']
+    s: ['MCP', 'Gemini API', 'n8n', 'REST API design']
   },
   {
     g: 'Languages', lv: 'Trilingual',
-    s: ['Bengali (native)', 'English (fluent)', 'Arabic (fluent)']
+    s: ['Bangla (native)', 'English (fluent)', 'Arabic (fluent)']
   }
 ];
 
@@ -490,6 +441,13 @@ const CONTACT_ROWS = [
   { lb: 'PyPI', vl: 'pypi.org/project/django-email-toolkit', href: 'https://pypi.org/project/django-email-toolkit/' },
   { lb: 'npm', vl: 'npmjs.com/package/react-email-toolkit', href: 'https://www.npmjs.com/package/react-email-toolkit' },
   { lb: 'Location', vl: 'Dhaka, Bangladesh (UTC+6)' }
+];
+
+/* ---------------- hero orbit ---------------- */
+
+const ORB_TAGS = [
+  'Docker', 'AWS Lambda', 'GitHub Actions', 'CloudFormation',
+  'DynamoDB', 'EventBridge', 'Trivy', 'Linux'
 ];
 
 /* ---------------- helpers ---------------- */
@@ -1002,6 +960,8 @@ function init() {
 
   initNav();
   initCanvas();
+  initOrbit();
+  initFormation();
   initCards();
   initModal();
 
@@ -1015,4 +975,186 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
   init();
+}
+
+/* ---------------- hero orbit (360° tag ring + 3D portrait tilt) ---------------- */
+
+function initOrbit() {
+  const orb = $('#orb');
+  if (!orb) return;
+  const photo = $('.orb-photo', orb);
+  const ring = $('.orb-ring', orb);
+  if (!ring) return;
+
+  ring.innerHTML = ORB_TAGS.map((t) => `<span class="orb-chip"><i></i>${esc(t)}</span>`).join('');
+  const chips = $$('.orb-chip', ring);
+  const N = chips.length;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED = 0.32; // radians per second: one full 360° lap every ~20 s
+  let running = true;
+  let raf = null;
+  let t0 = performance.now();
+
+  function place(now) {
+    const w = orb.clientWidth;
+    const rx = w * 0.46;
+    const ry = w * 0.15;
+    const cy = -w * 0.02;
+    const spin = reduce ? 0 : ((now - t0) / 1000) * SPEED;
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 + spin;
+      const x = Math.cos(a) * rx;
+      const y = cy + Math.sin(a) * ry;
+      const depth = (Math.sin(a) + 1) / 2; // 0 = back, 1 = front
+      const s = 0.72 + depth * 0.28;
+      const op = 0.35 + depth * 0.65;
+      const c = chips[i];
+      c.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(3)})`;
+      c.style.opacity = op.toFixed(3);
+      c.style.zIndex = depth > 0.5 ? 4 : 1;
+    }
+  }
+
+  function loop(now) {
+    if (running) place(now);
+    raf = requestAnimationFrame(loop);
+  }
+
+  place(performance.now());
+  if (!reduce) raf = requestAnimationFrame(loop);
+
+  // pause the loop when the hero is off-screen
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      running = entries[0].isIntersecting;
+    }).observe(orb);
+  }
+
+  // 3D tilt of the portrait toward the pointer
+  if (photo && !reduce && window.matchMedia('(pointer: fine)').matches) {
+    orb.addEventListener('pointermove', (e) => {
+      const r = orb.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      photo.style.transform = `translateX(-50%) rotateY(${(px * 16).toFixed(2)}deg) rotateX(${(-py * 10).toFixed(2)}deg)`;
+    });
+    orb.addEventListener('pointerleave', () => {
+      photo.style.transform = 'translateX(-50%)';
+    });
+  }
+
+  window.addEventListener('resize', () => place(performance.now()), { passive: true });
+}
+
+/* ---------------- particle formation: dots gather into the portrait ---------------- */
+
+function initFormation() {
+  const orb = $('#orb');
+  const cv = $('#orbForm');
+  const img = $('.orb-photo img', orb || document);
+  const photo = $('.orb-photo', orb || document);
+  if (!orb || !cv || !img || !photo) return;
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    photo.classList.remove('pending');
+    cv.remove();
+    return;
+  }
+
+  let started = false;
+  const run = () => {
+    if (started) return;
+    started = true;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = orb.clientWidth;
+    const H = orb.clientHeight;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // where the photo sits inside the orb (matches .orb-photo: 74% wide, bottom-anchored)
+    const pw = W * 0.74;
+    const ph = pw * img.naturalHeight / img.naturalWidth;
+    const px = (W - pw) / 2;
+    const py = H - ph;
+
+    // sample the cut-out's alpha to get target points
+    const off = document.createElement('canvas');
+    off.width = Math.round(pw);
+    off.height = Math.round(ph);
+    const octx = off.getContext('2d');
+    octx.drawImage(img, 0, 0, off.width, off.height);
+    let data;
+    try {
+      data = octx.getImageData(0, 0, off.width, off.height).data;
+    } catch (e) {
+      photo.classList.remove('pending');
+      cv.remove();
+      return;
+    }
+
+    const STEP = 5;
+    const parts = [];
+    for (let y = 0; y < off.height; y += STEP) {
+      for (let x = 0; x < off.width; x += STEP) {
+        const a = data[(y * off.width + x) * 4 + 3];
+        if (a > 200) {
+          parts.push({
+            tx: px + x,
+            ty: py + y,
+            sx: Math.random() * W,
+            sy: Math.random() * H,
+            d: Math.random() * 0.9,
+            org: Math.random() < 0.12
+          });
+        }
+      }
+    }
+
+    const DUR = 1.9;
+    const t0 = performance.now();
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+    const frame = (now) => {
+      const t = (now - t0) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      let done = true;
+      for (const p of parts) {
+        const k = Math.min(Math.max((t - p.d) / DUR, 0), 1);
+        if (k < 1) done = false;
+        const e = ease(k);
+        const x = p.sx + (p.tx - p.sx) * e;
+        const y = p.sy + (p.ty - p.sy) * e;
+        ctx.fillStyle = p.org ? 'rgba(255,106,19,.9)' : 'rgba(20,18,17,.75)';
+        ctx.fillRect(x, y, 1.6, 1.6);
+      }
+      if (!done) {
+        requestAnimationFrame(frame);
+      } else {
+        photo.classList.remove('pending');
+        setTimeout(() => cv.classList.add('done'), 350);
+        setTimeout(() => cv.remove(), 1200);
+      }
+    };
+    requestAnimationFrame(frame);
+  };
+
+  const go = () => {
+    if (img.complete && img.naturalWidth) run();
+    else img.addEventListener('load', run, { once: true });
+  };
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        io.disconnect();
+        go();
+      }
+    }, { threshold: 0.2 });
+    io.observe(orb);
+  } else {
+    go();
+  }
 }
